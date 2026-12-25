@@ -1,0 +1,176 @@
+package com.example.ime
+
+/**
+ * Arabic & English keyboard layouts matching Samsung & Gboard visual LEFT-TO-RIGHT order.
+ *
+ * CRITICAL: Rendered inside LayoutDirection.Ltr so index 0 is ALWAYS the leftmost key
+ * and the last element is ALWAYS the rightmost key.
+ */
+object KeyboardLayouts {
+
+    val numberRow: List<String> = listOf("1", "2", "3", "4", "5", "6", "7", "8", "9", "0")
+
+    val quickPunctuationBar: List<String> = listOf("،", "؟", "!", ".", "؛", ":", "«", "»", "ـ")
+
+    // Exact visual LEFT-to-RIGHT rows requested by the user:
+    val arabicRows: List<List<String>> = listOf(
+        listOf("ض", "ص", "ث", "ق", "ف", "غ", "ع", "ه", "خ", "ح", "ج"),
+        listOf("ش", "س", "ي", "ب", "ل", "ا", "ت", "ن", "م", "ك", "ط"),
+        listOf("ذ", "ء", "ؤ", "ر", "ى", "ة", "و", "ز", "ظ", "د")
+    )
+
+    val englishRows: List<List<String>> = listOf(
+        listOf("q", "w", "e", "r", "t", "y", "u", "i", "o", "p"),
+        listOf("a", "s", "d", "f", "g", "h", "j", "k", "l"),
+        listOf("z", "x", "c", "v", "b", "n", "m")
+    )
+
+    // Essential Arabic & punctuation long-press variants (concise for Gboard-style slide selection)
+    val longPressVariants: Map<String, List<String>> = mapOf(
+        "ا" to listOf("أ", "إ", "آ", "ء"),
+        "أ" to listOf("ا", "إ", "آ", "ء"),
+        "ه" to listOf("ة"),
+        "ة" to listOf("ه"),
+        "ي" to listOf("ى", "ئ"),
+        "ى" to listOf("ي", "ئ"),
+        "و" to listOf("ؤ"),
+        "ء" to listOf("ئ", "ؤ"),
+        "د" to listOf("ذ"),
+        "ط" to listOf("ظ"),
+        "ص" to listOf("ض"),
+        "ز" to listOf("ذ", "ظ"),
+        "ج" to listOf("ح", "خ"),
+        "،" to listOf("؛", "؟", "!", "…"),
+        "." to listOf("،", "؟", "!", "…"),
+        "-" to listOf("—", "_"),
+        "1" to listOf("١"),
+        "2" to listOf("٢"),
+        "3" to listOf("٣"),
+        "4" to listOf("٤"),
+        "5" to listOf("٥"),
+        "6" to listOf("٦"),
+        "7" to listOf("٧"),
+        "8" to listOf("٨"),
+        "9" to listOf("٩"),
+        "0" to listOf("٠")
+    )
+
+    private val talkBackLabels: Map<String, String> = mapOf(
+        "ا" to "ألف",
+        "أ" to "ألف همزة أعلى",
+        "إ" to "ألف همزة أسفل",
+        "آ" to "ألف مد",
+        "ٱ" to "ألف وصل",
+        "ب" to "باء",
+        "ت" to "تاء",
+        "ث" to "ثاء",
+        "ج" to "جيم",
+        "ح" to "حاء",
+        "خ" to "خاء",
+        "د" to "دال",
+        "ذ" to "ذال",
+        "ر" to "راء",
+        "ز" to "زاي",
+        "س" to "سين",
+        "ش" to "شين",
+        "ص" to "صاد",
+        "ض" to "ضاد",
+        "ط" to "طاء",
+        "ظ" to "ظاء",
+        "ع" to "عين",
+        "غ" to "غين",
+        "ف" to "فاء",
+        "ق" to "قاف",
+        "ك" to "كاف",
+        "ل" to "لام",
+        "م" to "ميم",
+        "ن" to "نون",
+        "ه" to "هاء",
+        "ة" to "تاء مربوطة",
+        "و" to "واو",
+        "ؤ" to "واو همزة",
+        "ي" to "ياء",
+        "ى" to "ألف مقصورة",
+        "ئ" to "ياء همزة",
+        "ء" to "همزة",
+        "لا" to "لام ألف",
+        "لأ" to "لام ألف همزة أعلى",
+        "لإ" to "لام ألف همزة أسفل",
+        "لآ" to "لام ألف مد",
+        "،" to "فاصلة",
+        "," to "فاصلة",
+        "؛" to "فاصلة منقوطة",
+        ";" to "فاصلة منقوطة",
+        "؟" to "علامة استفهام",
+        "?" to "علامة استفهام",
+        "." to "نقطة",
+        "…" to "ثلاث نقاط",
+        "!" to "علامة تعجب",
+        ":" to "نقطتين",
+        "«" to "قوس تنصيص فتح",
+        "»" to "قوس تنصيص إغلاق",
+        "\"" to "علامة تنصيص",
+        "'" to "فاصلة عليا",
+        "-" to "شرطة",
+        "—" to "شرطة طويلة",
+        "_" to "شرطة سفلية",
+        "/" to "شرطة مائلة",
+        "\\" to "شرطة مائلة معكوسة",
+        "|" to "خط عمودي",
+        "@" to "علامة آت",
+        "#" to "مربع هاشتاغ",
+        "$" to "دولار",
+        "&" to "علامة و",
+        "*" to "نجمة",
+        "+" to "زائد",
+        "=" to "يساوي",
+        "(" to "قوس فتح",
+        ")" to "قوس إغلاق",
+        "[" to "قوس مربع فتح",
+        "]" to "قوس مربع إغلاق",
+        "{" to "قوس معقوف فتح",
+        "}" to "قوس معقوف إغلاق",
+        "<" to "أصغر من",
+        ">" to "أكبر من",
+        "%" to "بالمئة",
+        "~" to "علامة مدة",
+        "`" to "فاصلة مائلة",
+        "•" to "نقطة تعداد",
+        "√" to "جذر تربيعي",
+        "π" to "باي",
+        "÷" to "قسمة",
+        "×" to "ضرب",
+        "¶" to "علامة فقرة",
+        "△" to "مثلث",
+        "^" to "علامة أس",
+        "°" to "درجة",
+        "ـ" to "تطويل",
+        "َ" to "فتحة",
+        "ً" to "تنوين فتح",
+        "ُ" to "ضمة",
+        "ٌ" to "تنوين ضم",
+        "ِ" to "كسرة",
+        "ٍ" to "تنوين كسر",
+        "ْ" to "سكون",
+        "ّ" to "شدة",
+        "٪" to "نسبة مئوية",
+        "₪" to "شيكل",
+        "€" to "يورو",
+        "£" to "جنيه إسترليني",
+        "﷼" to "ريال",
+        " " to "مسافة",
+        "\n" to "سطر جديد",
+        "0" to "صفر",
+        "1" to "واحد",
+        "2" to "اثنان",
+        "3" to "ثلاثة",
+        "4" to "أربعة",
+        "5" to "خمسة",
+        "6" to "ستة",
+        "7" to "سبعة",
+        "8" to "ثمانية",
+        "9" to "تسعة"
+    )
+
+    fun accessibilityLabelFor(glyph: String): String = talkBackLabels[glyph] ?: glyph
+}

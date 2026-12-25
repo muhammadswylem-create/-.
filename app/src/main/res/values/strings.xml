@@ -1,0 +1,27 @@
+<resources>
+    <string name="app_name">فصيح</string>
+    <string name="ime_name">لوحة مفاتيح فصيح</string>
+    <string name="subtype_arabic">العربية (فصيح)</string>
+    <string name="subtype_english">English (Faseeh)</string>
+    <string name="nav_home">الرئيسية</string>
+    <string name="nav_voice">الإملاء</string>
+    <string name="nav_emoji">الرموز</string>
+    <string name="nav_settings">الإعدادات</string>
+    <string name="profanity_always_off">حجب الكلمات المسيئة معطّل تلقائيًا ودائمًا ولا يوجد خيار لتفعيله؛ يُنقل الكلام كما نُطق دون أي حذف أو تشفير.</string>
+    <string name="talkback_mic_start">ميكروفون</string>
+    <string name="talkback_mic_stop">إيقاف الميكروفون</string>
+    <string name="talkback_clipboard">الحافظة</string>
+    <string name="talkback_clipboard_image">صورة منسوخة</string>
+    <string name="talkback_clipboard_image_unsupported">لصق الصورة غير ممكن هنا</string>
+    <string name="talkback_clipboard_close">إغلاق الحافظة</string>
+    <string name="talkback_replace_words">استبدال الكلمات</string>
+    <string name="talkback_replace_words_close">إغلاق استبدال الكلمات</string>
+    <string name="talkback_lang_switch">تبديل اللغة</string>
+    <string name="talkback_symbols">الرموز والأرقام</string>
+    <string name="talkback_emoji">الإيموجي</string>
+    <string name="talkback_backspace">حذف حرف، اضغط مطولًا لحذف النص بالكامل</string>
+    <string name="talkback_backspace_clear_all">حذف النص بالكامل</string>
+    <string name="talkback_cleared_all">تم حذف النص بالكامل</string>
+    <string name="talkback_enter">الإدخال</string>
+    <string name="talkback_space">المسافة</string>
+</resources>
